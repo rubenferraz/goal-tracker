@@ -1,0 +1,118 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="brand-dot"></div>
+    <span class="brand">Goal Tracker</span>
+  </div>
+
+  <div class="nav-right">
+    <a (click)="scrollTo('features')" class="link">Funcionalidades</a>
+    <a (click)="scrollTo('how')" class="link">Como funciona</a>
+    <a (click)="scrollTo('pricing')" class="link">Planos</a>
+
+    <button class="btn btn-secondary" (click)="goLogin()">Login</button>
+    <button class="btn btn-primary" (click)="goRegister()">Registe-se</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg hero-parallax"></div>
+  <div class="hero-content">
+    <h1>Alcance as suas Metas com Facilidade</h1>
+    <p>Defina objetivos, acompanhe o progresso e atinja resultados com uma API simples e poderosa.</p>
+
+    <div class="cta">
+      <button class="btn btn-primary" (click)="goRegister()">Comece Agora Grátis</button>
+      <button class="btn btn-ghost" (click)="scrollTo('problem')">Saiba mais</button>
+    </div>
+  </div>
+</header>
+
+<!-- 1) Problema -->
+<section id="problem" class="funnel section dark-card">
+  <h2>Porque precisa de rastrear metas?</h2>
+  <div class="cards three">
+    <div class="card">
+      <div class="icon">⏱</div>
+      <h3>Falta de foco</h3>
+      <p>Metas sem acompanhamento perdem prioridade no dia a dia.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📉</div>
+      <h3>Sem métricas</h3>
+      <p>Sem dados não há melhoria. Meça para evoluir.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔁</div>
+      <h3>Inconsistência</h3>
+      <p>Rotinas inconsistentes minam resultados a longo prazo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2) Solução -->
+<section id="solution" class="funnel section">
+  <h2>A solução: uma API para metas simples e eficaz</h2>
+  <p class="sub">Integre num SPA, mobile ou backoffice. Autenticação JWT, categorias, cores, estatísticas.</p>
+  <div class="badges">
+    <span>JWT</span><span>REST</span><span>PostgreSQL</span><span>Angular 19</span>
+  </div>
+</section>
+
+<!-- 3) Features -->
+<section id="features" class="funnel section">
+  <h2>Funcionalidades principais</h2>
+  <div class="cards four">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Dashboards</h3>
+      <p>Análises e somatórios por categoria e período.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏷</div>
+      <h3>Categorias & Cores</h3>
+      <p>Personalize metas com tags e cores para foco visual.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Seguro por design</h3>
+      <p>Autorização por utilizador. Dados isolados.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Rápido</h3>
+      <p>API leve e endpoints objetivos para produtividade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4) Como funciona -->
+<section id="how" class="funnel section dark-card">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><span class="n">1</span> Registe-se e faça login</li>
+    <li><span class="n">2</span> Crie metas com categoria e cor</li>
+    <li><span class="n">3</span> Acompanhe e edite em tempo real</li>
+  </ol>
+</section>
+
+<!-- 5) Pricing / CTA -->
+<section id="pricing" class="funnel section">
+  <h2>Pronto para começar?</h2>
+  <p class="sub">Plano Gratuito para uso pessoal. Sem cartão.</p>
+  <div class="pricing">
+    <div class="price-card">
+      <h3>Gratuito</h3>
+      <p class="price">0€ / mês</p>
+      <ul>
+        <li>Metas ilimitadas</li>
+        <li>Dashboards básicos</li>
+        <li>Suporte comunitário</li>
+      </ul>
+      <button class="btn btn-primary" (click)="goRegister()">Criar conta</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Goal Tracker • <a (click)="goLogin()">Entrar</a> • <a (click)="goRegister()">Registar</a></p>
+</footer>

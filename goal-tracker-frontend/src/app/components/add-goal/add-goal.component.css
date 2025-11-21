@@ -1,0 +1,154 @@
+/* ----- CONTAINER CENTRAL ----- */
+.add-container {
+  width: 420px;
+  margin: 80px auto;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  color: white;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ----- TÍTULO ----- */
+.add-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* ----- GRUPOS DE INPUTS ----- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ----- LABELS ----- */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+/* ----- INPUTS & SELECT ----- */
+/* AGORA ABRANGE TODOS OS INPUTS (TEXT, NUMBER, COLOR, ETC.) */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: white !important;
+  font-size: 15px;
+  transition: 0.25s;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* EFEITO FOCUS */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #8B5CF6;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+}
+
+/* TEXTAREA */
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+/* COLOR PICKER */
+input[type="color"] {
+  padding: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ----- BOTÃO ----- */
+.save-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, #6366F1, #8B5CF6);
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.45);
+  transition: 0.25s ease;
+}
+
+.save-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.55);
+}
+
+/* ----- ANIMAÇÃO ----- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.back-btn {
+  background: transparent;
+  color: #a5b4fc;
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(165, 180, 252, 0.15);
+  border-color: rgba(165, 180, 252, 0.6);
+}
+
+/* Estilo normal do select */
+select {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  backdrop-filter: blur(5px);
+}
+
+/* Dropdown (menu aberto) */
+select option {
+  background: #1e1b36 !important;
+  color: #fff !important;
+}
+
+/* Cor ao passar o rato */
+select option:hover {
+  background: #2a2550 !important;
+}

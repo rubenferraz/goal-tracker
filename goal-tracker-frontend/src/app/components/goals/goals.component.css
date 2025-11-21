@@ -1,0 +1,361 @@
+/* =========================
+      TÍTULO E BARRA SUPERIOR
+   ========================= */
+.title {
+  text-align: center;
+  color: #ffffff;
+  margin-top: 20px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 1100px;
+  padding: 16px 22px;
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+}
+
+/* filtros */
+.filters {
+  display: flex;
+  gap: 12px;
+}
+
+.filters select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white;
+  outline: none;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(99,102,241,0.4);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.add-btn:hover {
+  transform: scale(1.05);
+}
+
+/* botão ghost para nova categoria */
+.ghost-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #d9d9ff;
+  font-weight: 700;
+}
+
+.ghost-btn:hover {
+  background: rgba(255,255,255,0.22);
+  transform: scale(1.05);
+}
+
+/* =========================
+          GRID DE CARDS
+   ========================= */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ✓ CARTÃO DA META */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding: 22px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(99,102,241,0.35);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* categoria */
+.badge {
+  padding: 5px 10px;
+  border-radius: 50px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 10px;
+  display: inline-block;
+}
+
+.desc {
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+.value b {
+  color: #c7baff;
+}
+
+/* =========================
+        PROGRESS BAR
+   ========================= */
+.progress-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366F1, #8B5CF6);
+  transition: width 0.35s ease;
+}
+
+/* slider */
+input[type="range"] {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: #8B5CF6;
+}
+
+/* =========================
+          BOTÕES
+   ========================= */
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.edit {
+  padding: 7px 12px;
+  background: #5c9dff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.edit:hover {
+  background: #3b7bff;
+  transform: scale(1.05);
+}
+
+.delete {
+  padding: 7px 12px;
+  background: #ff5c5c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.delete:hover {
+  background: #e04141;
+  transform: scale(1.05);
+}
+
+/* =========================
+            MODAL
+   ========================= */
+.modal-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fade 0.2s ease-in-out;
+}
+
+.modal {
+  width: 380px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  animation: pop 0.25s ease-in-out;
+  color: white;
+}
+
+.modal input,
+.modal textarea,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  margin-bottom: 12px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.save {
+  padding: 8px 16px;
+  background: #45cc6e;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.save:hover {
+  background: #2fb257;
+}
+
+.cancel {
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: white;
+}
+
+.cancel:hover {
+  background: rgba(255,255,255,0.33);
+}
+
+/* animações */
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+
+/* ============================================
+      🔥 NOVO: MODAL PARA CRIAR CATEGORIA
+   ============================================ */
+
+.category-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #dcdcff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.category-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: scale(1.05);
+}
+
+/* Estilo normal do select */
+select {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  backdrop-filter: blur(5px);
+}
+
+/* Dropdown (menu aberto) */
+select option {
+  background: #1e1b36 !important; /* fundo escuro */
+  color: #fff !important;          /* texto visível */
+}
+
+/* Cor ao passar o rato */
+select option:hover {
+  background: #2a2550 !important;
+}
+
+
+
+.card.removing {
+  animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes fadeOut {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 107, 107, 0.15);
+  border-color: rgba(255, 107, 107, 0.8);
+}
+
+.logout-icon {
+  width: 20px;
+  height: 20px;
+  fill: #ff6b6b;
+}
+

@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --indigo:#6366F1;
+  --purple:#8B5CF6;
+  --bg:#0F172A;
+  --text:#F1F5F9;
+}
+
+/* fundo global consistente */
+html, body, app-root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(800px at 50% 0px, rgba(139,92,246,.15), transparent),
+              linear-gradient(180deg, #0f172a 0%, #131b33 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* remove fundo branco dos componentes */
+* {
+  background: transparent;
+  box-sizing: border-box;
+}

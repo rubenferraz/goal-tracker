@@ -1,0 +1,132 @@
+<h1 class="title">Goal Tracker</h1>
+
+<div class="top-bar">
+  <button class="logout-btn" (click)="logout()">
+    <svg viewBox="0 0 24 24" class="logout-icon">
+      <path d="M16 17l5-5-5-5v3H9v4h7v3z"></path>
+      <path d="M4 4h8v2H6v12h6v2H4V4z"></path>
+    </svg>
+  </button>
+</div>
+
+<app-stats></app-stats>
+
+<!-- Barra de estatísticas + filtros -->
+<div class="stats-bar">
+  <div class="stats">
+    <p *ngIf="totalMetas === 0">Ainda não tens metas.</p>
+
+    <p *ngIf="totalMetas > 0">
+      <b>{{ totalMetas }}</b> metas • Soma total:
+      <b>{{ totalProgresso }}</b> /
+      <b>{{ totalMaximo }}</b>
+    </p>
+  </div>
+
+  <div class="filters">
+    <select (change)="filter($event)">
+      <option value="">Todas Categorias</option>
+      <option *ngFor="let cat of categories()" [value]="cat.name">
+        {{ cat.name }}
+      </option>
+    </select>
+
+    <button class="add-btn ghost" routerLink="/history">
+  📘 Histórico
+</button>
+
+
+    <button class="add-btn ghost" (click)="openCategoryModal()">
+      + Nova Categoria
+    </button>
+
+    <button class="add-btn" (click)="goToAdd()">+ Nova Meta</button>
+  </div>
+</div>
+
+<!-- GRID DE CARDS -->
+<div class="cards-container">
+  <div
+    class="card"
+    *ngFor="let goal of goals()"
+    [class.removing]="goal.removing"
+    [style.border-left]="'8px solid ' + goal.color"
+  >
+    <h3>{{ goal.title }}</h3>
+
+    <span class="badge">{{ goal.category }}</span>
+
+    <p class="desc">{{ goal.description }}</p>
+
+    <p class="value">
+      Valor máximo: <b>{{ goal.value }}</b> • Progresso:
+      <b>{{ goal.progress }} / {{ goal.value }}</b>
+    </p>
+
+    <div class="progress-container">
+      <div
+        class="progress-bar"
+        [style.width.%]="(goal.progress / goal.value) * 100"
+      ></div>
+    </div>
+
+    <input
+      type="range"
+      min="0"
+      [max]="goal.value"
+      [(ngModel)]="goal.progress"
+      (change)="updateProgress(goal)"
+    />
+
+    <div class="actions">
+      <button class="edit" (click)="openEdit(goal)">✏ Editar</button>
+      <button class="delete" (click)="deleteGoal(goal.id)">🗑 Apagar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR META -->
+<div class="modal-bg" *ngIf="editing">
+  <div class="modal animate">
+    <h2>Editar Meta</h2>
+
+    <label>Título</label>
+    <input [(ngModel)]="editData.title" />
+
+    <label>Descrição</label>
+    <textarea [(ngModel)]="editData.description"></textarea>
+
+    <label>Valor</label>
+    <input type="number" [(ngModel)]="editData.value" />
+
+    <label>Cor</label>
+    <input type="color" [(ngModel)]="editData.color" />
+
+    <label>Categoria</label>
+    <select [(ngModel)]="editData.category">
+      <option *ngFor="let cat of categories()" [value]="cat.name">
+        {{ cat.name }}
+      </option>
+    </select>
+
+    <div class="modal-buttons">
+      <button class="save" (click)="saveEdit()">Guardar</button>
+      <button class="cancel" (click)="closeEdit()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CRIAR CATEGORIA -->
+<div class="modal-bg" *ngIf="creatingCategory">
+  <div class="modal animate">
+    <h2>Nova Categoria</h2>
+
+    <label>Nome</label>
+    <input [(ngModel)]="newCategory.name" />
+
+    <div class="modal-buttons">
+      <button class="save" (click)="saveCategory()">Criar</button>
+      <button class="cancel" (click)="closeCategoryModal()">Cancelar</button>
+    </div>
+  </div>
+</div>

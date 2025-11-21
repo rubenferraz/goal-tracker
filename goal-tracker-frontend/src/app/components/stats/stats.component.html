@@ -1,0 +1,29 @@
+<div class="stats-wrapper">
+
+  <!-- Gráfico Doughnut -->
+  <div class="chart-card">
+    <h2>Progresso Geral</h2>
+    <canvas id="doughnutChart"></canvas>
+
+    <div class="numbers">
+      <p>Concluídas: <b>{{ completed() }}</b></p>
+      <p>Ativas: <b>{{ active() }}</b></p>
+    </div>
+  </div>
+
+  <!-- Gráfico Barras -->
+  <div class="chart-card">
+    <h2>Metas por Categoria</h2>
+    <canvas id="barChart"></canvas>
+  </div>
+
+
+  <!-- Radar Chart: Progresso Médio por Categoria -->
+<div class="stats-card">
+  <h3>Desempenho por Categoria</h3>
+  <canvas id="radarChart"></canvas>
+</div>
+
+
+
+</div>
